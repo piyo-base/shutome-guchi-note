@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>姑グチノート｜匿名で愚痴れる場所</title>
+<meta name="description" content="名前は出さない。姑への愚痴を匿名で書いて、同じ気持ちの人に共感してもらえる掲示板。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>📓 姑グチノート</h1>
+  <p class="tagline">名前は出さない。ここだけの本音、書いていいよ。</p>
+</header>
+
+<main>
+  <section class="rules">
+    <h2>書くときのお約束</h2>
+    <ul>
+      <li>本名・住所・勤務先など、個人が分かることは書かない</li>
+      <li>相手を傷つけるための場所じゃなく、気持ちを吐き出す場所です</li>
+      <li>通報が3件ついた投稿は自動で非表示になります</li>
+    </ul>
+  </section>
+
+  <section class="post-form">
+    <h2>ノートに書く</h2>
+    <form id="guchi-form">
+      <label>タイトル（60文字まで）
+        <input type="text" id="title" maxlength="60" required placeholder="例：また子育てに口出しされた">
+      </label>
+      <label>カテゴリ
+        <select id="category">
+          <option>同居</option><option>子育て口出し</option><option>お金</option>
+          <option>行事・帰省</option><option>距離感</option><option>言い方</option>
+          <option selected>その他</option>
+        </select>
+      </label>
+      <label>怒りレベル
+        <select id="anger">
+          <option value="1">モヤッ…</option>
+          <option value="2" selected>イラッ！</option>
+          <option value="3">限界！！</option>
+        </select>
+      </label>
+      <label>本文（1000文字まで）
+        <textarea id="body" rows="5" maxlength="1000" required placeholder="今日あったこと、そのまま書いて大丈夫"></textarea>
+      </label>
+      <label>削除キー（任意・4文字以上）あとで自分の投稿を消したい時用
+        <input type="password" id="delete-key" minlength="4" maxlength="32" autocomplete="new-password" placeholder="忘れると自分でも消せなくなります">
+      </label>
+      <p id="form-msg" class="form-msg" role="status"></p>
+      <button type="submit" id="submit-btn">ノートに書く</button>
+    </form>
+  </section>
+
+  <section class="board">
+    <div class="board-head">
+      <h2>みんなのノート</h2>
+      <label>カテゴリで絞る
+        <select id="filter">
+          <option value="">全部</option>
+          <option>同居</option><option>子育て口出し</option><option>お金</option>
+          <option>行事・帰省</option><option>距離感</option><option>言い方</option>
+          <option>その他</option>
+        </select>
+      </label>
+    </div>
+    <p id="board-msg" class="board-msg">読み込み中…</p>
+    <div id="posts"></div>
+  </section>
+</main>
+
+<footer>
+  <p>このサイトは匿名掲示板です。投稿は削除キーで自分で消せます（キーを忘れた場合は管理者が対応します）。</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

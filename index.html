@@ -78,5 +78,25 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script>
+// アクセス解析（自前カウンター）: ページ表示を1行記録するだけ。個人を特定する情報は送らない。
+(function () {
+  try {
+    var v = localStorage.getItem("guchi_visitor");
+    if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("guchi_visitor", v); }
+    fetch(window.APP_CONFIG.SUPABASE_URL + "/rest/v1/page_views", {
+      method: "POST",
+      headers: {
+        "apikey": window.APP_CONFIG.SUPABASE_ANON_KEY,
+        "Authorization": "Bearer " + window.APP_CONFIG.SUPABASE_ANON_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({ site: "shutome", referrer: document.referrer || null, visitor: v }),
+      keepalive: true
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

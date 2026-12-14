@@ -43,7 +43,7 @@ async function loadPosts() {
   boardMsg.textContent = data.length ? "" : "まだ投稿がありません。最初の1件を書いてみて。";
   postsEl.innerHTML = data.map((p) => `
     <article class="post">
-      <h3>${escapeHtml(p.title)}</h3>
+      ${p.title && p.title !== "（無題）" ? `<h3>${escapeHtml(p.title)}</h3>` : ""}
       <p class="meta">${escapeHtml(p.category)} ／ <span class="anger-${p.anger}">${ANGER_LABEL[p.anger] || ""}</span> ／ ${new Date(p.created_at).toLocaleString("ja-JP")}</p>
       <p class="body">${escapeHtml(p.body)}</p>
       <div class="actions">
@@ -85,7 +85,7 @@ document.getElementById("filter").addEventListener("change", loadPosts);
 document.getElementById("guchi-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!db) return;
-  const title = document.getElementById("title").value.trim();
+  const title = document.getElementById("title").value.trim() || "（無題）"; // タイトルは任意。空なら無題として保存し、表示では出さない
   const body = document.getElementById("body").value.trim();
   const category = document.getElementById("category").value;
   const anger = Number(document.getElementById("anger").value);
